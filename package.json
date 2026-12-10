@@ -1,0 +1,13 @@
+{
+    "name": "wyas-signup-automation-appium",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Local Appium 2 server with the UiAutomator2 driver for the WYAS sign-up suite",
+    "scripts": {
+        "appium": "appium"
+    },
+    "devDependencies": {
+        "appium": "2.19.0",
+        "appium-uiautomator2-driver": "3.10.0"
+    }
+}

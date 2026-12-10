@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="WYAS Sign Up" verbose="1">
+    <test name="Sign Up">
+        <classes>
+            <class name="com.fastor7.wyas.signup.runners.TestRunner"/>
+        </classes>
+    </test>
+</suite>
