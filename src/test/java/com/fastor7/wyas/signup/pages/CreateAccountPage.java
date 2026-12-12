@@ -11,6 +11,8 @@ public class CreateAccountPage extends BasePage {
 
     private static final By FULL_NAME_LABEL = text("Full Name");
     private static final By SIGN_UP = accessibilityId("Sign Up");
+    private static final By FORM_ERROR = AppiumBy.androidUIAutomator(
+            "new UiSelector().textMatches(\"(?i).*(already exists|do not match|must be at least|invalid).*\")");
     private static final By TERMS_TICK_BOX = AppiumBy.xpath(
             "//android.widget.TextView[@text='I Agree to the']/preceding-sibling::android.view.ViewGroup[1]");
 
@@ -32,6 +34,18 @@ public class CreateAccountPage extends BasePage {
         if (driver.isKeyboardShown()) {
             driver.hideKeyboard();
         }
+    }
+
+    public void changeEmail(String email) {
+        LOG.info("Changing the email to {}", email);
+        typeInto(textFields().get(1), email);
+        if (driver.isKeyboardShown()) {
+            driver.hideKeyboard();
+        }
+    }
+
+    public String errorMessage() {
+        return visible(FORM_ERROR, 15).getText();
     }
 
     public void acceptTerms() {

@@ -19,7 +19,13 @@ public class SignInOptionsPage extends BasePage {
             tap(GET_STARTED);
         }
         LOG.info("Sign-in options: Continue with Email, then Create an Account");
-        tap(CONTINUE_WITH_EMAIL);
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            tap(CONTINUE_WITH_EMAIL);
+            if (appears(CREATE_AN_ACCOUNT, 5)) {
+                break;
+            }
+            LOG.info("Continue with Email did not open the email form, tapping again");
+        }
         tap(CREATE_AN_ACCOUNT);
     }
 }

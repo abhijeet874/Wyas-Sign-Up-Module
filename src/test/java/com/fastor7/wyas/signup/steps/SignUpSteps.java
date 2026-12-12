@@ -27,6 +27,27 @@ public class SignUpSteps {
         Assert.assertTrue(context.createAccount().isShown(), "The Create an Account form did not open");
     }
 
+    @When("I sign up with an email that already has an account")
+    public void iSignUpWithAnExistingEmail() {
+        context.createAccount().fill(Config.get("signup.full.name"), Config.get("signup.existing.email"),
+                Config.get("signup.password"));
+        context.createAccount().acceptTerms();
+        context.createAccount().submit();
+    }
+
+    @Then("TC35: the existing-email error is shown")
+    public void theExistingEmailErrorIsShown() {
+        Assert.assertEquals(context.createAccount().errorMessage(), Config.get("signup.existing.email.error"),
+                "TC35: wrong error for an email that already has an account");
+    }
+
+    @When("I change the email to a new email address and tap Sign Up")
+    public void iChangeTheEmailToANewOne() {
+        context.createAccount().changeEmail(context.newMailbox().address());
+        Assert.assertTrue(context.createAccount().isSignUpEnabled(), "Sign Up stayed disabled with every field filled");
+        context.createAccount().submit();
+    }
+
     @When("I sign up with a new email address")
     public void iSignUpWithANewEmailAddress() {
         String email = context.newMailbox().address();
@@ -70,6 +91,23 @@ public class SignUpSteps {
     @When("I decline the accessibility bubble with No thanks")
     public void iDeclineTheAccessibilityBubble() {
         context.home().declineAccessibilityBubble();
+    }
+
+    @Then("TC32: Home still offers to connect a Oneverse device, so the device setup was skipped")
+    public void theDeviceSetupWasSkipped() {
+        Assert.assertTrue(context.home().offersDeviceConnection(),
+                "TC32: Home does not show Connect Oneverse Device after the device setup was skipped");
+    }
+
+    @When("I open My Profile")
+    public void iOpenMyProfile() {
+        context.home().openMyProfile();
+    }
+
+    @Then("TC34: My Profile shows the new account's name and email")
+    public void myProfileShowsTheNewAccount() {
+        Assert.assertEquals(context.home().profileName(), Config.get("signup.full.name"), "TC34: name on My Profile");
+        Assert.assertEquals(context.home().profileEmail(), context.mailbox().address(), "TC34: email on My Profile");
     }
 
     @Then("TC33: the Home dashboard is shown")

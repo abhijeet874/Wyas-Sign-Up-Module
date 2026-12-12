@@ -10,10 +10,13 @@ One end-to-end scenario opens the app once and walks the whole sign-up journey. 
 
 | Checkpoint | Scope sheet case |
 |---|---|
+| `TC35` | An email that already has an account shows "User already exists with this email"; the email is then changed to a new one on the same form |
 | `TC29` | Sign Up with name, email and password opens OTP Verification |
 | `TC30` | 6-digit OTP from the email is accepted and the onboarding starts |
 | `TC31` | Onboarding with Speech & Typing first and every optional step skipped reaches "Start free trial" |
 | `TC33` | After closing the free trial offer and tapping No thanks on the accessibility prompt, the new account lands on Home and is greeted by name |
+| `TC32` | Home still offers Connect Oneverse Device, so the device setup was skipped |
+| `TC34` | My Profile shows the new account's name and email |
 
 The sign-up uses a new [mail.tm](https://docs.mail.tm) inbox and the OTP is read from that inbox, so no person is needed in the loop. When a checkpoint fails, the checkpoints after it are reported as skipped.
 
@@ -31,7 +34,7 @@ The sign-up uses a new [mail.tm](https://docs.mail.tm) inbox and the OTP is read
 ```
 
 ```powershell
-.\run.ps1 -Tags "@TC30" -Udid 4f2314f50721
+powershell -ExecutionPolicy Bypass -File .\run.ps1 -Udid 4f2314f50721
 ```
 
 Use the second form when PowerShell blocks scripts. `run.ps1` checks the phone, starts Appium if it is not running, and runs `mvn clean test` for the given tags (default `@signup`).
