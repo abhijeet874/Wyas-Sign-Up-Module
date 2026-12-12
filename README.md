@@ -1,4 +1,4 @@
-# WYAS Sign Up Automation
+# WYAS Sign Up Automation (Test)
 
 End-to-end UI tests for the sign-up flow of the WYAS Android app (Prod build `com.fastor7.one`).
 
